@@ -116,75 +116,62 @@ const CIRCLES_OF_CONFUSION: Record<
   },
 };
 
+// Quick presets for the D5500 + its lenses. Each selects the matching lens.
 const COMMON_SETUPS: {
   name: string;
+  cameraId: string;
+  lensId: string;
   focalLength: number;
   aperture: number;
-  idealDistance: number;
-  sensor: string;
+  idealDistance: number; // inches
 }[] = [
   {
-    name: "Webcam",
-    focalLength: 3.6,
-    aperture: 2.8,
-    idealDistance: 36,
-    sensor: "Webcam",
-  },
-  {
-    name: "Smartphone",
-    focalLength: 4.3,
-    aperture: 2.0,
-    idealDistance: 36,
-    sensor: "Smartphone",
-  },
-  {
-    name: "APS-C - 35mm",
+    name: "Portrait · 35mm ƒ1.8",
+    cameraId: "nikon-d5500",
+    lensId: "F:Nikon:AF-S DX Nikkor 35mm f/1.8G",
     focalLength: 35,
     aperture: 1.8,
-    idealDistance: 72,
-    sensor: "APS-C",
-  },
-  {
-    name: "FF - 28mm",
-    focalLength: 28,
-    aperture: 1.4,
-    idealDistance: 48,
-    sensor: "35mm (full frame)",
-  },
-  {
-    name: "FF - 35mm",
-    focalLength: 35,
-    aperture: 1.4,
     idealDistance: 60,
-    sensor: "35mm (full frame)",
   },
   {
-    name: "FF - 50mm",
+    name: "Wide · 18mm ƒ8",
+    cameraId: "nikon-d5500",
+    lensId: "F:Sigma:18-35mm F1.8 DC HSM Art",
+    focalLength: 18,
+    aperture: 8,
+    idealDistance: 120,
+  },
+  {
+    name: "Walkaround · 50mm ƒ8",
+    cameraId: "nikon-d5500",
+    lensId: "F:Nikon:AF-S DX Nikkor 18-105mm f/3.5-5.6G ED VR",
     focalLength: 50,
-    aperture: 1.8,
-    idealDistance: 72,
-    sensor: "35mm (full frame)",
-  },
-  {
-    name: "FF - 70mm",
-    focalLength: 70,
-    aperture: 2.8,
+    aperture: 8,
     idealDistance: 96,
-    sensor: "35mm (full frame)",
   },
   {
-    name: "6x6 - 80mm",
-    focalLength: 80,
-    aperture: 2.8,
-    idealDistance: 90,
-    sensor: "6x6 (Medium Format)",
+    name: "Tele · 300mm ƒ5.6",
+    cameraId: "nikon-d5500",
+    lensId: "F:Nikon:AF-S DX Nikkor 55-300mm f/4.5-5.6G ED VR",
+    focalLength: 300,
+    aperture: 5.6,
+    idealDistance: 240,
   },
   {
-    name: "6x7 - 80mm",
-    focalLength: 80,
-    aperture: 2.8,
-    idealDistance: 80,
-    sensor: "6x7 (Medium Format)",
+    name: "Wildlife · 500mm ƒ5.6",
+    cameraId: "nikon-d5500",
+    lensId: "F:Nikon:AF-S Nikkor 200-500mm f/5.6E ED VR",
+    focalLength: 500,
+    aperture: 5.6,
+    idealDistance: 600,
+  },
+  {
+    name: "Airshow · 500mm ƒ8",
+    cameraId: "nikon-d5500",
+    lensId: "F:Nikon:AF-S Nikkor 200-500mm f/5.6E ED VR",
+    focalLength: 500,
+    aperture: 8,
+    idealDistance: 1800,
   },
 ];
 
@@ -1007,11 +994,13 @@ const cropFactor = isCustomSensor
                   variant="outline"
                   colorScheme="blue"
                   onClick={() => {
+                    setCameraId(setup.cameraId);
+                    setLensId(setup.lensId);
+                    const cam = CAMERAS.find((c) => c.id === setup.cameraId);
+                    if (cam) setSensor(cam.sensor);
                     setFocalLengthInMillimeters(setup.focalLength);
                     setAperture(setup.aperture);
-                    setSensor(setup.sensor);
                     setDistanceToSubjectInInches(setup.idealDistance);
-                    resetGear();
                   }}
                 >
                   {setup.name}

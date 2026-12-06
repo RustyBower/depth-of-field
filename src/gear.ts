@@ -74,6 +74,7 @@ export const CAMERAS: Camera[] = [
   { id: "nikon-z5ii", brand: "Nikon", model: "Z5II", sensor: FF, mounts: ["Z"] },
   { id: "nikon-z50ii", brand: "Nikon", model: "Z50II", sensor: APSC, mounts: ["Z-DX", "Z"] },
   { id: "nikon-zfc", brand: "Nikon", model: "Zfc", sensor: APSC, mounts: ["Z-DX", "Z"] },
+  { id: "nikon-d5500", brand: "Nikon", model: "D5500", sensor: APSC, mounts: ["F"] },
   // DJI – handheld, action and 360
   { id: "dji-pocket3", brand: "DJI", model: "Osmo Pocket 3", sensor: S1IN, mounts: ["fx:dji-pocket3"], fixedLens: true },
   { id: "dji-action5", brand: "DJI", model: "Osmo Action 5 Pro", sensor: S13, mounts: ["fx:dji-action5"], fixedLens: true },
@@ -242,6 +243,15 @@ const RAW: Record<string, Row[]> = {
     ["Nikon", "Nikkor Z DX 24mm f/1.7", 24, 24, 1.7],
     ["Sigma", "18-50mm F2.8 DC DN Contemporary", 18, 50, 2.8],
   ],
+  // F-mount (Nikon DSLR). DX lenses + FX lenses usable on a DX body.
+  F: [
+    ["Sigma", "18-35mm F1.8 DC HSM Art", 18, 35, 1.8],
+    ["Nikon", "AF-S DX Nikkor 35mm f/1.8G", 35, 35, 1.8],
+    ["Nikon", "AF-S DX Nikkor 18-55mm f/3.5-5.6G VR II", 18, 55, 3.5, 5.6],
+    ["Nikon", "AF-S DX Nikkor 18-105mm f/3.5-5.6G ED VR", 18, 105, 3.5, 5.6],
+    ["Nikon", "AF-S DX Nikkor 55-300mm f/4.5-5.6G ED VR", 55, 300, 4.5, 5.6],
+    ["Nikon", "AF-S Nikkor 200-500mm f/5.6E ED VR", 200, 500, 5.6],
+  ],
 };
 
 export const LENSES_BY_MOUNT: Record<string, Lens[]> = Object.fromEntries(
@@ -342,7 +352,7 @@ export function logProfilesFor(cam: Camera | undefined): LogProfile[] {
         ? [lp("C-Log3", 800), lp("C-Log2", 800)]
         : [lp("C-Log3", 800)];
     case "Nikon":
-      return cam.id === "nikon-zfc" ? [] : [lp("N-Log", 800)];
+      return ["nikon-zfc", "nikon-d5500"].includes(cam.id) ? [] : [lp("N-Log", 800)];
     case "DJI":
       if (cam.id === "dji-neo") return [];
       if (cam.id === "dji-mavic4pro" || cam.id === "dji-mavic3pro")
